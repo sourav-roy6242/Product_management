@@ -1,0 +1,17 @@
+<div class="add-product-container">
+    <h2>Add Product</h2>
+    <form (ngSubmit)="addProduct()">
+      <div class="form-group">
+        <label for="name">Product Name*:</label>
+        <input type="text" id="name" [(ngModel)]="product.name" name="name" required (input)="validateForm()">
+        <div class="error-message" *ngIf="nameError">{{ nameError }}</div>
+      </div>
+      <div class="form-group">
+        <label for="price">Price* ($):</label>
+        <input type="number" id="price" [(ngModel)]="product.price" name="price" step="0.01" required (input)="validateForm()">
+        <div class="error-message" *ngIf="priceError">{{ priceError }}</div>
+      </div>
+      <button type="submit" [disabled]="nameError || priceError">Add Product</button>
+      <button type="button" (click)="router.navigate(['/dashboard'])">Cancel</button>
+    </form>
+  </div>
